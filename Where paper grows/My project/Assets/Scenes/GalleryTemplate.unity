@@ -1461,6 +1461,10 @@ MonoBehaviour:
   openedImage: {fileID: 1255490758}
   qrCode: {fileID: 1793389528}
   qrExit: {fileID: 1829659473}
+  qrDownload: {fileID: 842551339}
+  qrDownloadImages:
+  - {fileID: 21300000, guid: e7c2051a8cc720d4aa6421b87f588418, type: 3}
+  - {fileID: 21300000, guid: b74e417b12be729439ace97daad8190e, type: 3}
   imageHolder: {fileID: 188243799}
   pageFlip: {fileID: 11400000, guid: 89618ec0b1ddbca46a007348d40dc268, type: 2}
   tweenDuration: 0.35

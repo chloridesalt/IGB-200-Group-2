@@ -18,6 +18,10 @@ public class scr_GalleryHandler : MonoBehaviour
     [SerializeField] private GameObject openedImage;
     [SerializeField] private GameObject qrCode;
     [SerializeField] private GameObject qrExit;
+
+    [SerializeField] private GameObject qrDownload;
+    [SerializeField] private Sprite[] qrDownloadImages = new Sprite[2];
+
     [SerializeField] private GameObject imageHolder;
     [SerializeField] private AudioData pageFlip;
     [SerializeField] private float tweenDuration = 0.35f;
@@ -38,6 +42,13 @@ public class scr_GalleryHandler : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+    #if UNITY_STANDALONE
+        qrDownload.GetComponent<Image>().sprite = qrDownloadImages[0];
+    #endif
+    #if UNITY_WEBGL
+        qrDownload.GetComponent<Image>().sprite = qrDownloadImages[1];
+    #endif
+
         photoHandler = FindAnyObjectByType<scr_PhotoHandler>(FindObjectsInactive.Include);
         SetImages();
         UpdateImages();
@@ -78,15 +89,15 @@ public class scr_GalleryHandler : MonoBehaviour
 
     public void DownloadImage(RawImage image)
     {
-    #if UNITY_STANDALONE
+#if UNITY_STANDALONE
         OpenQR();
         StartCoroutine(PostImage(((Texture2D)image.texture).EncodeToPNG()));
-    #endif
+#endif
 
-    #if UNITY_WEBGL
+#if UNITY_WEBGL
         var Bytes = ((Texture2D)image.texture).EncodeToPNG();
         File.WriteAllBytes(Application.dataPath + "/Downloaded Photos/Photo " + downloadNum + ".png", Bytes);
-    #endif
+#endif
     }
 
     private void SetImages()
@@ -197,7 +208,6 @@ public class scr_GalleryHandler : MonoBehaviour
         qrCode.GetComponentInChildren<QRCodeGenerator>().GenerateQRCode(textToEncode);
         qrExit.SetActive(true);
     }
-
     private void TweenPhoto(RectTransform rect, Vector3 originalSize)
     {
         rect.localScale = Vector3.zero;
