@@ -78,11 +78,15 @@ public class scr_GalleryHandler : MonoBehaviour
 
     public void DownloadImage(RawImage image)
     {
-        //OpenQR();
-        //StartCoroutine(PostImage(((Texture2D)image.texture).EncodeToPNG()));
+    #if UNITY_STANDALONE
+        OpenQR();
+        StartCoroutine(PostImage(((Texture2D)image.texture).EncodeToPNG()));
+    #endif
 
+    #if UNITY_WEBGL
         var Bytes = ((Texture2D)image.texture).EncodeToPNG();
         File.WriteAllBytes(Application.dataPath + "/Downloaded Photos/Photo " + downloadNum + ".png", Bytes);
+    #endif
     }
 
     private void SetImages()
