@@ -7,12 +7,14 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
 
 public class scr_GalleryHandler : MonoBehaviour
 {
+
     [SerializeField] private GameObject forwardButton;
     [SerializeField] private GameObject backButton;
     [SerializeField] private GameObject openedImage;
@@ -43,10 +45,10 @@ public class scr_GalleryHandler : MonoBehaviour
     void Start()
     {
     #if UNITY_STANDALONE
-        qrDownload.GetComponent<Image>().sprite = qrDownloadImages[0];
+            qrDownload.GetComponent<Image>().sprite = qrDownloadImages[0];
     #endif
     #if UNITY_WEBGL
-        qrDownload.GetComponent<Image>().sprite = qrDownloadImages[1];
+            qrDownload.GetComponent<Image>().sprite = qrDownloadImages[1];
     #endif
 
         photoHandler = FindAnyObjectByType<scr_PhotoHandler>(FindObjectsInactive.Include);
@@ -87,17 +89,21 @@ public class scr_GalleryHandler : MonoBehaviour
         openedImage.SetActive(false);
     }
 
+    [DllImport("__Internal")]
+    public static extern void DownloadFile(byte[] bytes, int byteLength, string fileName);
+
     public void DownloadImage(RawImage image)
     {
-#if UNITY_STANDALONE
-        OpenQR();
-        StartCoroutine(PostImage(((Texture2D)image.texture).EncodeToPNG()));
-#endif
+    #if UNITY_STANDALONE
+            OpenQR();
+            StartCoroutine(PostImage(((Texture2D)image.texture).EncodeToPNG()));
+    #endif
 
-#if UNITY_WEBGL
+    #if UNITY_WEBGL
         var Bytes = ((Texture2D)image.texture).EncodeToPNG();
-        File.WriteAllBytes(Application.dataPath + "/Downloaded Photos/Photo " + downloadNum + ".png", Bytes);
-#endif
+            DownloadFile(Bytes, Bytes.Length, "Photo " + downloadNum + ".png");
+            //File.WriteAllBytes(Application.dataPath + "/Downloaded Photos/Photo " + downloadNum + ".png", Bytes);
+    #endif
     }
 
     private void SetImages()
