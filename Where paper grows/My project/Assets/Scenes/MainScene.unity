@@ -642,6 +642,10 @@ MonoBehaviour:
   PhotoButton: {fileID: 1802003851}
   Tray: {fileID: 1334778958}
   RoofViewButtonOn: 0
+  trayRectTransform: {fileID: 1334778959}
+  trayHiddenPosition: {x: 1053, y: 0}
+  trayVisiblePosition: {x: 869, y: 0}
+  animationDuration: 0.3
   ScaleSlider: {fileID: 1547042455}
 --- !u!1 &119303853
 GameObject:
@@ -7746,7 +7750,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1334778959
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7765,7 +7769,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 873, y: 0}
+  m_AnchoredPosition: {x: 1051, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1334778960
