@@ -1378,16 +1378,16 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0ed0a76310c69e84686d0c7aa2f5b03f, type: 3}
   - {fileID: 21300000, guid: 9a4d550643fc13248b19e6b1abb3877d, type: 3}
   leafContainer: {fileID: 668795606}
-  spawnInterval: 0.005
-  leafCount: 80
+  spawnInterval: 0.008
+  leafCount: 60
   fallSpeedMin: 400
   fallSpeedMax: 500
   driftMin: 40
   driftMax: 120
   rotationMin: 60
   rotationMax: 180
-  leafScaleMin: 1.25
-  leafScaleMax: 1.5
+  leafScaleMin: 1.5
+  leafScaleMax: 1.75
   leafSound: {fileID: 11400000, guid: 5605a3638ab09ee4d8da97b78c18c0a6, type: 2}
 --- !u!1 &548197268
 GameObject:
@@ -1547,8 +1547,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -900, y: -341}
-  m_SizeDelta: {x: 384.1488, y: 128.3104}
+  m_AnchoredPosition: {x: -900, y: -400}
+  m_SizeDelta: {x: 368.2476, y: 128.3104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &717307294
 GameObject:

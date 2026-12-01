@@ -922,15 +922,15 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9a4d550643fc13248b19e6b1abb3877d, type: 3}
   leafContainer: {fileID: 1604474939}
   spawnInterval: 0.005
-  leafCount: 75
-  fallSpeedMin: 400
-  fallSpeedMax: 500
+  leafCount: 60
+  fallSpeedMin: 500
+  fallSpeedMax: 600
   driftMin: 40
   driftMax: 120
   rotationMin: 60
   rotationMax: 180
-  leafScaleMin: 1.25
-  leafScaleMax: 1.5
+  leafScaleMin: 1.5
+  leafScaleMax: 1.75
 --- !u!1 &172001405
 GameObject:
   m_ObjectHideFlags: 0
